@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  font-family: "Avenir Next", "Hiragino Sans", "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  --app-bg: #f3f1eb;
+  --app-panel: rgba(255, 252, 245, 0.86);
+  --app-panel-strong: rgba(255, 250, 241, 0.95);
+  --app-panel-muted: rgba(245, 238, 226, 0.9);
+  --app-border: rgba(78, 65, 53, 0.12);
+  --app-border-strong: rgba(78, 65, 53, 0.2);
+  --app-text: #1e293b;
+  --app-text-muted: #5f6b7a;
+  --app-accent: #0f766e;
+  --app-accent-strong: #115e59;
+  --app-danger: #dc2626;
+  --canvas-bg: #f8fafc;
+  --shadow-soft: 0 18px 60px rgba(73, 57, 41, 0.12);
+  background:
+    radial-gradient(circle at top left, rgba(252, 211, 77, 0.18), transparent 26%),
+    radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 24%),
+    linear-gradient(180deg, #f5efe5 0%, #ede7dd 100%);
+  color: var(--app-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --app-bg: #151926;
+    --app-panel: rgba(20, 25, 38, 0.82);
+    --app-panel-strong: rgba(17, 22, 33, 0.94);
+    --app-panel-muted: rgba(29, 35, 52, 0.92);
+    --app-border: rgba(148, 163, 184, 0.14);
+    --app-border-strong: rgba(148, 163, 184, 0.24);
+    --app-text: #e2e8f0;
+    --app-text-muted: #94a3b8;
+    --app-accent: #2dd4bf;
+    --app-accent-strong: #5eead4;
+    --app-danger: #f87171;
+    --canvas-bg: #0f172a;
+    --shadow-soft: 0 18px 60px rgba(0, 0, 0, 0.36);
+    background:
+      radial-gradient(circle at top left, rgba(20, 184, 166, 0.18), transparent 22%),
+      radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 22%),
+      linear-gradient(180deg, #0f1320 0%, #181d2d 100%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--app-text);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.panel-glass {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(20px);
+}
+
+.panel-strong {
+  background: var(--app-panel-strong);
+}
+
+.panel-muted {
+  background: var(--app-panel-muted);
+}
+
+.field-control {
+  width: 100%;
+  border: 1px solid var(--app-border);
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--app-text);
+  border-radius: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .field-control {
+    background: rgba(15, 23, 42, 0.7);
+  }
+}
+
+.field-control:focus {
+  outline: none;
+  border-color: color-mix(in srgb, var(--app-accent) 72%, white 28%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent 82%);
+}
+
+.canvas-grid {
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.drag-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+  border: 2px dashed color-mix(in srgb, var(--app-accent) 38%, transparent 62%);
+  background: color-mix(in srgb, var(--app-accent) 9%, transparent 91%);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
