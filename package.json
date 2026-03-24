@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build --base=./",
     "build:pages": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json && vite build --base=/mapoverlay-editor/",
-    "preview": "vite preview"
+    "preview": "vite preview --base ./"
   },
   "dependencies": {
     "html-to-image": "^1.11.13",
