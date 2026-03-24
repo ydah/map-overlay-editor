@@ -27,7 +27,8 @@
 ## 開発
 
 - 開発サーバー: `npm run dev`
-- 本番ビルド: `npm run build`
+- ローカル確認用ビルド: `npm run build`
+- GitHub Pages 用ビルド: `npm run build:pages`
 - プレビュー: `npm run preview`
 
 ## デプロイ
